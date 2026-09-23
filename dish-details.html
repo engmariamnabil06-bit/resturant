@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LuxResto | Dish Details</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="logo">Lux<span>Resto</span></div>
+        <nav>
+            <ul>
+                <li class="link"><a href="index.html">Home</a></li>
+                <li class="link"><a href="about.html">About</a></li>
+                <li class="link"><a href="menu.html">Menu</a></li>
+                <li class="link"><a href="dish-details.html" class="active">Dish Details</a></li>
+                <li class="link"><a href="reservation.html">Reservation</a></li>
+            </ul>
+        </nav>
+        <div class="header-actions">
+            <div class="cart-icon">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <span id="cart-count">0</span>
+            </div>
+            <a href="reservation.html" class="btn-book">Book Table</a>
+        </div>
+    </header>
+
+    <main class="dish-details-page">
+        <div class="dish-details-container">
+            <div class="dish-image-wrapper">
+                <img src="https://images.unsplash.com/photo-1546241072-48010ad2862c?auto=format&fit=crop&q=80&w=800" id="detail-img" alt="Gourmet Ribeye Steak">
+            </div>
+            <div class="dish-info-content">
+                <span class="category-badge" id="detail-category">Dinner / Grill</span>
+                <h1 id="detail-title">Gourmet Ribeye Steak</h1>
+                <div class="rating-box">
+                    <span class="stars"><i class="fa-solid fa-star"></i> 4.9</span>
+                    <span class="reviews-count">(128 Customer Reviews)</span>
+                </div>
+                <div class="price-box">
+                    <span class="current-price" id="detail-price">$34.99</span>
+                    <span class="calories-badge" id="detail-calories"><i class="fa-solid fa-fire"></i> 680 Cal</span>
+                </div>
+                <p class="description" id="detail-description">
+                    Premium Aged Black Angus Ribeye steak grilled to perfection over oak wood fire, served with garlic herb butter, roasted asparagus, and truffle mashed potatoes.
+                </p>
+                <div class="ingredients-section">
+                    <h3>Key Ingredients:</h3>
+                    <div class="tags" id="detail-ingredients">
+                        <span>Angus Beef</span>
+                        <span>Garlic Butter</span>
+                        <span>Rosemary</span>
+                        <span>Asparagus</span>
+                    </div>
+                </div>
+                <div class="action-row">
+                    <div class="quantity-control">
+                        <button id="qty-minus">-</button>
+                        <input type="number" id="qty-input" value="1" min="1">
+                        <button id="qty-plus">+</button>
+                    </div>
+                    <button class="btn-primary" id="btn-add-detail-cart"><i class="fa-solid fa-cart-plus"></i> Add to Cart</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Related Dishes -->
+        <section class="related-dishes">
+            <div class="section-title">
+                <h2>Related Dishes You Might Like</h2>
+            </div>
+            <div class="dishes-grid" id="related-container"></div>
+        </section>
+    </main>
+
+    <footer class="main-footer">
+        <div class="footer-bottom">
+            <p>&copy; 2026 LuxResto. All rights reserved.</p>
+        </div>
+    </footer>
+
+    
+    <script src="data.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>

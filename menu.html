@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LuxResto | Menu</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="logo">Lux<span>Resto</span></div>
+        <nav>
+            <ul class="menu-nav">
+                <li class="link"><a href="index.html">Home</a></li>
+                <li class="link"><a href="about.html">About</a></li>
+                <li class="link"><a href="menu.html">Menu</a></li>
+                <li class="link"><a href="dish-details.html">Dish Details</a></li>
+                <li class="link"><a href="reservation.html">Reservation</a></li>
+            </ul>
+        </nav>
+        <div class="header-actions">
+            <div class="cart-icon">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <span id="cart-count">0</span>
+            </div>
+            <a href="reservation.html" class="btn-book">Book Table</a>
+        </div>
+    </header>
+
+    <main class="menu-page">
+        <div class="section-title">
+            <h2>Our Delicious Menu</h2>
+            <p>Explore our carefully crafted categories and gourmet items</p>
+        </div>
+
+        <!-- Filter & Search Controls -->
+        <section class="filter-controls">
+            <div class="search-bar-large">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" id="menu-search" placeholder="Search for your favorite dish...">
+            </div>
+
+            <div class="category-tabs">
+                <button class="cat-btn active" data-category="all">All</button>
+                <button class="cat-btn" data-category="Breakfast">Breakfast</button>
+                <button class="cat-btn" data-category="Lunch">Lunch</button>
+                <button class="cat-btn" data-category="Dinner">Dinner</button>
+                <button class="cat-btn" data-category="Pizza">Pizza</button>
+                <button class="cat-btn" data-category="Desserts">Desserts</button>
+                <button class="cat-btn" data-category="Drinks">Drinks</button>
+            </div>
+
+            <div class="filter-dropdowns">
+                <select id="price-sort">
+                    <option value="default">Sort by Price</option>
+                    <option value="low-to-high">Price: Low to High</option>
+                    <option value="high-to-low">Price: High to Low</option>
+                </select>
+
+                <select id="rating-sort">
+                    <option value="default">Sort by Rating</option>
+                    <option value="top-rated">Top Rated Only</option>
+                </select>
+            </div>
+        </section>
+
+        <!-- Menu Grid -->
+        <section class="dishes-grid" id="full-menu-container">
+            <!-- Populated via main.js -->
+        </section>
+    </main>
+
+    <footer class="main-footer">
+        <div class="footer-bottom">
+            <p>&copy; 2026 LuxResto. All rights reserved.</p>
+        </div>
+    </footer>
+    
+
+    <script src="data.js"></script>
+    <script src="main.js"></script>
+
+    
+</body>
+</html>

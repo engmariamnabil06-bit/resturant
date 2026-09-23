@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LuxResto | Table Reservation</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="logo">Lux<span>Resto</span></div>
+        <nav>
+            <ul>
+                <li class="link"><a href="index.html">Home</a></li>
+                <li class="link"><a href="about.html">About</a></li>
+                <li class="link"><a href="menu.html">Menu</a></li>
+                <li class="link"><a href="dish-details.html">Dish Details</a></li>
+                <li class="link"><a href="reservation.html" class="active">Reservation</a></li>
+            </ul>
+        </nav>
+        <div class="header-actions">
+            <div class="cart-icon">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <span id="cart-count">0</span>
+            </div>
+            <a href="reservation.html" class="btn-book">Book Table</a>
+        </div>
+    </header>
+
+    <main class="reservation-page">
+        <div class="section-title">
+            <h2>Book Your Table</h2>
+            <p>Reserve a cozy space for your special occasion</p>
+        </div>
+
+        <div class="reservation-grid">
+            <!-- Reservation Form -->
+            <form class="reservation-form" id="booking-form">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" id="res-name" required placeholder="Enter your full name">
+                </div>
+                <div class="form-group">
+                    <label>Phone Number</label>
+                    <input type="tel" id="res-phone" required placeholder="010XXXXXXXX">
+                </div>
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" id="res-email" required placeholder="name@example.com">
+                </div>
+                <div class="form-group">
+                    <label>Number of Guests</label>
+                    <select id="res-guests" required>
+                        <option value="1">1 Guest</option>
+                        <option value="2">2 Guests</option>
+                        <option value="4">4 Guests</option>
+                        <option value="6">6+ Guests (Family Table)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Reservation Date</label>
+                    <input type="date" id="res-date" required>
+                </div>
+                <div class="form-group">
+                    <label>Time Slot</label>
+                    <input type="time" id="res-time" required>
+                </div>
+                <div class="form-group full-width">
+                    <label>Special Notes / Requests</label>
+                    <textarea id="res-notes" rows="4" placeholder="Any dietary preferences or anniversary celebration requests..."></textarea>
+                </div>
+                <button type="submit" class="btn-primary full-width">Confirm Booking</button>
+            </form>
+
+            <!-- Info Side Box -->
+            <div class="info-sidebar">
+                <div class="info-card">
+                    <h3><i class="fa-regular fa-clock"></i> Opening Hours</h3>
+                    <p><strong>Monday - Friday:</strong> 12:00 PM - 11:00 PM</p>
+                    <p><strong>Saturday - Sunday:</strong> 01:00 PM - 12:00 AM</p>
+                </div>
+                <div class="info-card">
+                    <h3><i class="fa-solid fa-location-dot"></i> Restaurant Location</h3>
+                    <p>Al-Zahraa Area, Front of Al-Zahraa Mosque, Sohag, Egypt.</p>
+                    <p><strong>Phone:</strong> 01044222881</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- FAQ Section -->
+        <section class="faq-section">
+            <div class="section-title">
+                <h2>Frequently Asked Questions</h2>
+            </div>
+            <div class="faq-accordion">
+                <div class="faq-item">
+                    <h4>Do I need to pay in advance for table reservation?</h4>
+                    <p>No, reservation is completely free. You only pay for the food you order at the restaurant.</p>
+                </div>
+                <div class="faq-item">
+                    <h4>How long will my table be held if I am late?</h4>
+                    <p>We hold reserved tables for up to 20 minutes past the scheduled time before releasing them.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="main-footer">
+        <div class="footer-bottom">
+            <p>&copy; 2026 LuxResto. All rights reserved.</p>
+        </div>
+    </footer>
+
+    
+    <script src="data.js"></script>
+    <script src="main.js"></script>
+
+    
+</body>
+</html>

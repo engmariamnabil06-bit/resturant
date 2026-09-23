@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LuxResto | Home</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Header Section -->
+    <header class="main-header">
+        <div class="logo">Lux<span>Resto</span></div>
+        <nav>
+            <ul>
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="menu.html">Menu</a></li>
+                <li><a href="dish-details.html">Dish Details</a></li>
+                <li><a href="reservation.html">Reservation</a></li>
+            </ul>
+        </nav>
+        <div class="header-actions">
+            <div class="search-box">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" placeholder="Search dish...">
+            </div>
+            <div class="cart-icon">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <span id="cart-count">0</span>
+            </div>
+            <a href="reservation.html" class="btn-book">Book Table</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" style="background: linear-gradient(rgba(15, 23, 42, 0.85), rgba(15, 23, 42, 0.85)), url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&q=80&w=2070') center/cover no-repeat;">
+        <div class="hero-content">
+            <span class="badge">Welcome to LuxResto</span>
+            <h1>Savor the Pinnacle of Culinary Excellence</h1>
+            <p>Experience an unforgettable journey of global flavors crafted by world-class master chefs in an elegant atmosphere.</p>
+            <div class="hero-btns">
+                <a href="menu.html" class="btn-primary">Order Now</a>
+                <a href="menu.html" class="btn-secondary">View Menu</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section class="why-choose-us">
+        <div class="section-title">
+            <h2>Why Choose Us</h2>
+            <p>We deliver the ultimate dining experience for you and your family</p>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card">
+                <i class="fa-solid fa-bowl-food"></i>
+                <h3>Fresh Food</h3>
+                <p>Selected daily from local organic farms for unmatched taste and quality.</p>
+            </div>
+            <div class="feature-card">
+                <i class="fa-solid fa-truck-fast"></i>
+                <h3>Fast Delivery</h3>
+                <p>Hot and fresh meals delivered straight to your doorstep in under 30 minutes.</p>
+            </div>
+            <div class="feature-card">
+                <i class="fa-solid fa-kitchen-set"></i>
+                <h3>Best Chefs</h3>
+                <p>Award-winning culinary experts creating culinary masterpieces with passion.</p>
+            </div>
+            <div class="feature-card">
+                <i class="fa-solid fa-award"></i>
+                <h3>Quality Ingredients</h3>
+                <p>100% certified premium ingredients, zero additives, and pure perfection.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Popular Dishes -->
+    <section class="popular-dishes">
+        <div class="section-title">
+            <h2>Popular Dishes</h2>
+            <p>Customer favorites handpicked just for you</p>
+        </div>
+        <div class="dishes-grid" id="popular-container">
+            <!-- Dynamic JS Items -->
+        </div>
+        <div class="center-btn">
+            <a href="menu.html" class="btn-secondary">View All Menu</a>
+        </div>
+    </section>
+
+    <!-- Special Offers Banner -->
+    <section class="special-offers">
+        <div class="offer-banner">
+            <div class="offer-text">
+                <h2>Special Weekend Offer! Get 20% Off All Gourmet Pizzas</h2>
+                <p>Use coupon code <strong>LUX20</strong> at checkout. Limited time offer!</p>
+            </div>
+            <a href="menu.html" class="btn-primary">Order Now</a>
+        </div>
+    </section>
+
+    <!-- Our Chefs -->
+    <section class="our-chefs">
+        <div class="section-title">
+            <h2>Meet Our Master Chefs</h2>
+            <p>The talented team behind our exquisite culinary creations</p>
+        </div>
+        <div class="chefs-grid">
+            <div class="chef-card">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTVF60rq2POlaS7KyD-vwV2tTSlJixPK3AhHrKBqHkuog&s=10" alt="Chef Marco">
+                <h3>Chef Marco Rossi</h3>
+                <p>Executive Head Chef</p>
+            </div>
+            <div class="chef-card">
+                <img src="https://img.magnific.com/free-photo/medium-shot-professional-chef-posing_23-2151232163.jpg" alt="Chef Sarah">
+                <h3>Chef Sarah Jenkins</h3>
+                <p>Pastry Specialist</p>
+            </div>
+            <div class="chef-card">
+                <img src="https://www.shutterstock.com/image-photo/image-caucasian-male-chief-white-260nw-1310430184.jpg" alt="Chef Antoine">
+                <h3>Chef Antoine Dubois</h3>
+                <p>Grill Master</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reservation CTA Section -->
+    <section class="reservation-cta">
+        <h2>Do You Have Any Dinner Plans Today?</h2>
+        <p>Book your table now and enjoy a luxury dining experience with your loved ones.</p>
+        <a href="reservation.html" class="btn-primary">Book a Table Now</a>
+    </section>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-col">
+                <div class="logo">Lux<span>Resto</span></div>
+                <p>Redefining luxury dining with passion, taste, and hospitality.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul class="links">
+                    <li class="links"><a href="index.html">Home</a></li>
+                    <li class="links"><a href="about.html">About Us</a></li>
+                    <li class="links"><a href="menu.html">Menu</a></li>
+                    <li class="links"><a href="reservation.html">Reservation</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4 class="contact">Contact Us</h4>
+                <p class="contact-info"><i class="fa-solid fa-phone"></i> 01044222881</p>
+                <p class="contact-info"><i class="fa-solid fa-envelope"></i> eduzah.egypt@gmail.com</p>
+                <p class="contact-info"><i class="fa-solid fa-location-dot"></i> Al-Zahraa Area, Sohag, Egypt</p>
+            </div>
+            <div class="footer-col">
+                <h4>Follow Us</h4>
+                <div class="social-icons">
+                    <a class="icon" href="#"><i class="fa-brands fa-facebook" style="color: #3270f4;"></i></a>
+                    <a class="icon" href="#"><i class="fa-brands fa-instagram" style="color: #e65ecb;"></i></a>
+                    <a class="icon" href="#"><i class="fa-brands fa-linkedin" style="color: #163372;"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 LuxResto. All rights reserved.</p>
+        </div>
+    </footer>
+
+    
+    <script src="data.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>
