@@ -4,52 +4,81 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>LuxResto | Dish Details</title>
-    <link rel="stylesheet" href="styles.css">
+    <meta name="description" content="Full details for every LuxResto dish: ingredients, calories, rating and price, with related dishes you can add to your order.">
+    <meta name="theme-color" content="#0F172A">
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="LuxResto">
+    <meta property="og:title" content="LuxResto | Dish Details">
+    <meta property="og:description" content="Ingredients, calories, rating and price for every dish on the LuxResto menu.">
+    <meta property="og:image" content="assets/img/dish-1.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+    <a class="skip-link" href="#main">Skip to content</a>
 
     <header class="main-header">
-        <div class="logo">Lux<span>Resto</span></div>
-        <nav>
+        <button type="button" class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+        <a class="logo" href="index.html">Lux<span>Resto</span></a>
+        <nav class="site-nav" id="site-nav" aria-label="Main">
             <ul>
-                <li class="link"><a href="index.html">Home</a></li>
-                <li class="link"><a href="about.html">About</a></li>
-                <li class="link"><a href="menu.html">Menu</a></li>
-                <li class="link"><a href="dish-details.html" class="active">Dish Details</a></li>
-                <li class="link"><a href="reservation.html">Reservation</a></li>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="menu.html">Menu</a></li>
+                <li><a href="dish-details.html" class="active">Dish Details</a></li>
+                <li><a href="reservation.html">Reservation</a></li>
             </ul>
         </nav>
         <div class="header-actions">
-            <div class="cart-icon">
-                <i class="fa-solid fa-cart-shopping"></i>
-                <span id="cart-count">0</span>
-            </div>
+            <form class="search-box" id="header-search-form" role="search">
+                <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                <input type="search" name="q" placeholder="Search dish..." aria-label="Search the menu">
+            </form>
+            <button type="button" class="cart-btn" data-open-cart aria-label="Open cart">
+                <i class="fa-solid fa-cart-shopping" aria-hidden="true"></i>
+                <span data-cart-count>0</span>
+            </button>
             <a href="reservation.html" class="btn-book">Book Table</a>
         </div>
     </header>
 
-    <main class="dish-details-page">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="index.html">Home</a>
+        <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+        <a href="menu.html">Menu</a>
+        <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+        <span id="crumb-current">Gourmet Ribeye Steak</span>
+    </nav>
+
+    <main class="dish-details-page" id="main">
         <div class="dish-details-container">
             <div class="dish-image-wrapper">
-                <img src="https://images.unsplash.com/photo-1546241072-48010ad2862c?auto=format&fit=crop&q=80&w=800" id="detail-img" alt="Gourmet Ribeye Steak">
+                <img src="assets/img/dish-1.webp" id="detail-img" alt="Gourmet Ribeye Steak" width="900" height="675" decoding="async">
             </div>
             <div class="dish-info-content">
-                <span class="category-badge" id="detail-category">Dinner / Grill</span>
+                <span class="category-badge" id="detail-category">Dinner</span>
                 <h1 id="detail-title">Gourmet Ribeye Steak</h1>
                 <div class="rating-box">
-                    <span class="stars"><i class="fa-solid fa-star"></i> 4.9</span>
+                    <span class="stars"><i class="fa-solid fa-star" aria-hidden="true"></i> <span id="detail-rating">4.9</span></span>
                     <span class="reviews-count">(128 Customer Reviews)</span>
                 </div>
                 <div class="price-box">
                     <span class="current-price" id="detail-price">$34.99</span>
-                    <span class="calories-badge" id="detail-calories"><i class="fa-solid fa-fire"></i> 680 Cal</span>
+                    <span class="calories-badge" id="detail-calories"><i class="fa-solid fa-fire" aria-hidden="true"></i> 680 Cal</span>
                 </div>
                 <p class="description" id="detail-description">
-                    Premium Aged Black Angus Ribeye steak grilled to perfection over oak wood fire, served with garlic herb butter, roasted asparagus, and truffle mashed potatoes.
+                    Premium Aged Black Angus Ribeye steak grilled to perfection over oak wood fire.
                 </p>
                 <div class="ingredients-section">
-                    <h3>Key Ingredients:</h3>
+                    <h2 style="font-size:1rem;margin-bottom:0.6rem">Key Ingredients</h2>
                     <div class="tags" id="detail-ingredients">
                         <span>Angus Beef</span>
                         <span>Garlic Butter</span>
@@ -59,16 +88,18 @@
                 </div>
                 <div class="action-row">
                     <div class="quantity-control">
-                        <button id="qty-minus">-</button>
-                        <input type="number" id="qty-input" value="1" min="1">
-                        <button id="qty-plus">+</button>
+                        <button type="button" id="qty-minus" aria-label="Decrease quantity">&minus;</button>
+                        <label class="sr-only" for="qty-input">Quantity</label>
+                        <input type="number" id="qty-input" value="1" min="1" max="20" inputmode="numeric">
+                        <button type="button" id="qty-plus" aria-label="Increase quantity">+</button>
                     </div>
-                    <button class="btn-primary" id="btn-add-detail-cart"><i class="fa-solid fa-cart-plus"></i> Add to Cart</button>
+                    <button type="button" class="btn-primary" id="btn-add-detail-cart">
+                        <i class="fa-solid fa-cart-plus" aria-hidden="true"></i> Add to Cart
+                    </button>
                 </div>
             </div>
         </div>
 
-        <!-- Related Dishes -->
         <section class="related-dishes">
             <div class="section-title">
                 <h2>Related Dishes You Might Like</h2>
@@ -78,12 +109,40 @@
     </main>
 
     <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-col">
+                <a class="logo" href="index.html">Lux<span>Resto</span></a>
+                <p>Redefining luxury dining with passion, taste, and hospitality.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul class="links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="menu.html">Menu</a></li>
+                    <li><a href="reservation.html">Reservation</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Contact Us</h4>
+                <p class="contact-info"><i class="fa-solid fa-phone" aria-hidden="true"></i><a href="tel:+201044222881">01044222881</a></p>
+                <p class="contact-info"><i class="fa-solid fa-envelope" aria-hidden="true"></i><a href="mailto:info@luxresto.com">info@luxresto.com</a></p>
+                <p class="contact-info"><i class="fa-solid fa-location-dot" aria-hidden="true"></i><span>Al-Zahraa Area, Sohag, Egypt</span></p>
+            </div>
+            <div class="footer-col">
+                <h4>Follow Us</h4>
+                <div class="social-icons">
+                    <a class="icon" href="#" aria-label="LuxResto on Facebook"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></a>
+                    <a class="icon" href="#" aria-label="LuxResto on Instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a>
+                    <a class="icon" href="#" aria-label="LuxResto on LinkedIn"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a>
+                </div>
+            </div>
+        </div>
         <div class="footer-bottom">
-            <p>&copy; 2026 LuxResto. All rights reserved.</p>
+            <p>&copy; <span id="year">2026</span> LuxResto. All rights reserved.</p>
         </div>
     </footer>
 
-    
     <script src="data.js"></script>
     <script src="main.js"></script>
 </body>

@@ -4,92 +4,136 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>LuxResto | Table Reservation</title>
-    <link rel="stylesheet" href="styles.css">
+    <meta name="description" content="Book a table at LuxResto in Al-Zahraa, Sohag. Pick a date and time inside our opening hours, tell us how many guests, and get a booking reference.">
+    <meta name="theme-color" content="#0F172A">
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="LuxResto">
+    <meta property="og:title" content="LuxResto | Table Reservation">
+    <meta property="og:description" content="Reserve a table at LuxResto, Al-Zahraa, Sohag. Free to book, held for 20 minutes.">
+    <meta property="og:image" content="assets/img/hero.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+    <a class="skip-link" href="#main">Skip to content</a>
 
     <header class="main-header">
-        <div class="logo">Lux<span>Resto</span></div>
-        <nav>
+        <button type="button" class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+        <a class="logo" href="index.html">Lux<span>Resto</span></a>
+        <nav class="site-nav" id="site-nav" aria-label="Main">
             <ul>
-                <li class="link"><a href="index.html">Home</a></li>
-                <li class="link"><a href="about.html">About</a></li>
-                <li class="link"><a href="menu.html">Menu</a></li>
-                <li class="link"><a href="dish-details.html">Dish Details</a></li>
-                <li class="link"><a href="reservation.html" class="active">Reservation</a></li>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="menu.html">Menu</a></li>
+                <li><a href="dish-details.html">Dish Details</a></li>
+                <li><a href="reservation.html" class="active">Reservation</a></li>
             </ul>
         </nav>
         <div class="header-actions">
-            <div class="cart-icon">
-                <i class="fa-solid fa-cart-shopping"></i>
-                <span id="cart-count">0</span>
-            </div>
+            <form class="search-box" id="header-search-form" role="search">
+                <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                <input type="search" name="q" placeholder="Search dish..." aria-label="Search the menu">
+            </form>
+            <button type="button" class="cart-btn" data-open-cart aria-label="Open cart">
+                <i class="fa-solid fa-cart-shopping" aria-hidden="true"></i>
+                <span data-cart-count>0</span>
+            </button>
             <a href="reservation.html" class="btn-book">Book Table</a>
         </div>
     </header>
 
-    <main class="reservation-page">
+    <main class="reservation-page" id="main">
         <div class="section-title">
-            <h2>Book Your Table</h2>
+            <h1>Book Your Table</h1>
             <p>Reserve a cozy space for your special occasion</p>
         </div>
 
         <div class="reservation-grid">
-            <!-- Reservation Form -->
-            <form class="reservation-form" id="booking-form">
+            <form class="reservation-form" id="booking-form" novalidate>
                 <div class="form-group">
-                    <label>Full Name</label>
-                    <input type="text" id="res-name" required placeholder="Enter your full name">
+                    <label for="res-name">Full Name</label>
+                    <input type="text" id="res-name" name="name" required autocomplete="name" placeholder="Enter your full name">
                 </div>
                 <div class="form-group">
-                    <label>Phone Number</label>
-                    <input type="tel" id="res-phone" required placeholder="010XXXXXXXX">
+                    <label for="res-phone">Phone Number</label>
+                    <input type="tel" id="res-phone" name="phone" required autocomplete="tel" inputmode="tel" placeholder="010XXXXXXXX">
+                    <span class="form-error" id="err-phone">Enter an 11 digit mobile number, for example 01012345678.</span>
                 </div>
                 <div class="form-group">
-                    <label>Email Address</label>
-                    <input type="email" id="res-email" required placeholder="name@example.com">
+                    <label for="res-email">Email Address</label>
+                    <input type="email" id="res-email" name="email" required autocomplete="email" placeholder="name@example.com">
                 </div>
                 <div class="form-group">
-                    <label>Number of Guests</label>
-                    <select id="res-guests" required>
+                    <label for="res-guests">Number of Guests</label>
+                    <select id="res-guests" name="guests" required>
                         <option value="1">1 Guest</option>
                         <option value="2">2 Guests</option>
+                        <option value="3">3 Guests</option>
                         <option value="4">4 Guests</option>
+                        <option value="5">5 Guests</option>
                         <option value="6">6+ Guests (Family Table)</option>
                     </select>
                 </div>
                 <div class="form-group">
-                    <label>Reservation Date</label>
-                    <input type="date" id="res-date" required>
+                    <label for="res-date">Reservation Date</label>
+                    <input type="date" id="res-date" name="date" required>
+                    <span class="form-error" id="err-date">Pick a date from today up to 60 days ahead.</span>
                 </div>
                 <div class="form-group">
-                    <label>Time Slot</label>
-                    <input type="time" id="res-time" required>
+                    <label for="res-time">Time Slot</label>
+                    <select id="res-time" name="time" required>
+                        <option value="">Select a time</option>
+                    </select>
+                    <span class="form-error" id="err-time">Pick a time inside our opening hours.</span>
                 </div>
                 <div class="form-group full-width">
-                    <label>Special Notes / Requests</label>
-                    <textarea id="res-notes" rows="4" placeholder="Any dietary preferences or anniversary celebration requests..."></textarea>
+                    <label for="res-notes">Special Notes / Requests</label>
+                    <textarea id="res-notes" name="notes" rows="4" placeholder="Any dietary preferences or anniversary celebration requests..."></textarea>
                 </div>
-                <button type="submit" class="btn-primary full-width">Confirm Booking</button>
+                <div class="form-group full-width">
+                    <button type="submit" class="btn-primary btn-block">Confirm Booking</button>
+                    <p class="form-hint">Booking is free. We hold your table for 20 minutes past the reserved time.</p>
+                </div>
+
+                <div class="booking-success" id="booking-success" role="status" aria-live="polite">
+                    <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+                    <h3>Table booked</h3>
+                    <p>Your reference is <strong id="success-ref">LR-0000</strong>.</p>
+                    <p><span id="success-when">Friday, 11 December 2026 at 8:00 PM</span></p>
+                    <p><span id="success-guests">2 guests</span></p>
+                    <p>We will call to confirm. To confirm now, send us the booking on WhatsApp or call the restaurant.</p>
+                    <a class="btn-primary" id="success-wa" href="#" target="_blank" rel="noopener">
+                        <i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Send on WhatsApp
+                    </a>
+                    <a class="btn-secondary" id="success-call" href="#">
+                        <i class="fa-solid fa-phone" aria-hidden="true"></i> Call the restaurant
+                    </a>
+                    <p><button type="button" class="cat-btn" id="success-again">Book another table</button></p>
+                </div>
             </form>
 
-            <!-- Info Side Box -->
             <div class="info-sidebar">
                 <div class="info-card">
-                    <h3><i class="fa-regular fa-clock"></i> Opening Hours</h3>
+                    <h3><i class="fa-regular fa-clock" aria-hidden="true"></i> Opening Hours</h3>
                     <p><strong>Monday - Friday:</strong> 12:00 PM - 11:00 PM</p>
                     <p><strong>Saturday - Sunday:</strong> 01:00 PM - 12:00 AM</p>
                 </div>
                 <div class="info-card">
-                    <h3><i class="fa-solid fa-location-dot"></i> Restaurant Location</h3>
+                    <h3><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Restaurant Location</h3>
                     <p>Al-Zahraa Area, Front of Al-Zahraa Mosque, Sohag, Egypt.</p>
-                    <p><strong>Phone:</strong> 01044222881</p>
+                    <p><strong>Phone:</strong> <a href="tel:+201044222881">01044222881</a></p>
                 </div>
             </div>
         </div>
 
-        <!-- FAQ Section -->
         <section class="faq-section">
             <div class="section-title">
                 <h2>Frequently Asked Questions</h2>
@@ -108,15 +152,41 @@
     </main>
 
     <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-col">
+                <a class="logo" href="index.html">Lux<span>Resto</span></a>
+                <p>Redefining luxury dining with passion, taste, and hospitality.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul class="links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="menu.html">Menu</a></li>
+                    <li><a href="reservation.html">Reservation</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Contact Us</h4>
+                <p class="contact-info"><i class="fa-solid fa-phone" aria-hidden="true"></i><a href="tel:+201044222881">01044222881</a></p>
+                <p class="contact-info"><i class="fa-solid fa-envelope" aria-hidden="true"></i><a href="mailto:info@luxresto.com">info@luxresto.com</a></p>
+                <p class="contact-info"><i class="fa-solid fa-location-dot" aria-hidden="true"></i><span>Al-Zahraa Area, Sohag, Egypt</span></p>
+            </div>
+            <div class="footer-col">
+                <h4>Follow Us</h4>
+                <div class="social-icons">
+                    <a class="icon" href="#" aria-label="LuxResto on Facebook"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></a>
+                    <a class="icon" href="#" aria-label="LuxResto on Instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a>
+                    <a class="icon" href="#" aria-label="LuxResto on LinkedIn"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a>
+                </div>
+            </div>
+        </div>
         <div class="footer-bottom">
-            <p>&copy; 2026 LuxResto. All rights reserved.</p>
+            <p>&copy; <span id="year">2026</span> LuxResto. All rights reserved.</p>
         </div>
     </footer>
 
-    
     <script src="data.js"></script>
     <script src="main.js"></script>
-
-    
 </body>
 </html>

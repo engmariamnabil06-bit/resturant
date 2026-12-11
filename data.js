@@ -8,7 +8,7 @@ const dishes = [
         calories: 680,
         ingredients: ["Angus Beef", "Garlic Butter", "Rosemary", "Asparagus"],
         description: "Premium Aged Black Angus Ribeye steak grilled to perfection over oak wood fire.",
-        img: "https://images.unsplash.com/photo-1546241072-48010ad2862c?auto=format&fit=crop&q=80&w=600"
+        img: "assets/img/dish-1.webp"
     },
     {
         id: 2,
@@ -19,7 +19,7 @@ const dishes = [
         calories: 520,
         ingredients: ["Fettuccine", "Black Truffle", "Parmesan", "Cream"],
         description: "Handcrafted fettuccine tossed in a rich black truffle and aged parmesan cream sauce.",
-        img: "https://images.unsplash.com/photo-1551183053-bf91a1d81141?auto=format&fit=crop&q=80&w=600"
+        img: "assets/img/dish-2.webp"
     },
     {
         id: 3,
@@ -30,7 +30,7 @@ const dishes = [
         calories: 850,
         ingredients: ["Mozzarella", "Pepperoni", "Tomato Sauce", "Basil"],
         description: "Wood-fired crispy dough topped with spicy Italian pepperoni and melted mozzarella.",
-        img: "https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&q=80&w=600"
+        img: "assets/img/dish-3.webp"
     },
     {
         id: 4,
@@ -41,7 +41,7 @@ const dishes = [
         calories: 380,
         ingredients: ["Sourdough", "Avocado", "Poached Eggs", "Microgreens"],
         description: "Artisanal sourdough toasted and topped with smashed avocado and poached eggs.",
-        img: "https://images.unsplash.com/photo-1525351484163-7529414344d8?auto=format&fit=crop&q=80&w=600"
+        img: "assets/img/dish-4.webp"
     },
     {
         id: 5,
@@ -52,7 +52,7 @@ const dishes = [
         calories: 450,
         ingredients: ["Dark Chocolate", "Vanilla Ice Cream", "Berries"],
         description: "Warm dark chocolate cake with a molten center, served with vanilla bean ice cream.",
-        img: "https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&q=80&w=600"
+        img: "assets/img/dish-5.webp"
     },
     {
         id: 6,
@@ -63,6 +63,15 @@ const dishes = [
         calories: 180,
         ingredients: ["Passion Fruit", "Mint", "Lime", "Soda Water"],
         description: "Refreshing mocktail blend with fresh passion fruit, crushed mint, and sparkling soda.",
-        img: "https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&q=80&w=600"
+        img: "assets/img/dish-6.webp"
     }
 ];
+
+const restaurant = {
+    name: "LuxResto",
+    phone: "01044222881",
+    phoneIntl: "201044222881",
+    email: "info@luxresto.com",
+    address: "Al-Zahraa Area, Front of Al-Zahraa Mosque, Sohag, Egypt",
+    currency: "$"
+};

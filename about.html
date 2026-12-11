@@ -4,51 +4,72 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>LuxResto | About Us</title>
-    <link rel="stylesheet" href="styles.css">
+    <meta name="description" content="The story behind LuxResto: a decade of cooking in Al-Zahraa, Sohag, our mission and vision, and the team behind the kitchen.">
+    <meta name="theme-color" content="#0F172A">
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="LuxResto">
+    <meta property="og:title" content="LuxResto | About Us">
+    <meta property="og:description" content="A decade of cooking in Al-Zahraa, Sohag. Our story, mission and vision.">
+    <meta property="og:image" content="assets/img/about.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+    <a class="skip-link" href="#main">Skip to content</a>
 
     <header class="main-header">
-        <div class="logo">Lux<span>Resto</span></div>
-        <nav>
+        <button type="button" class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+        <a class="logo" href="index.html">Lux<span>Resto</span></a>
+        <nav class="site-nav" id="site-nav" aria-label="Main">
             <ul>
-                <li class="link"><a href="index.html">Home</a></li>
-                <li class="link"><a href="about.html" class="active">About</a></li>
-                <li class="link"><a href="menu.html">Menu</a></li>
-                <li class="link"><a href="dish-details.html">Dish Details</a></li>
-                <li class="link"><a href="reservation.html">Reservation</a></li>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html" class="active">About</a></li>
+                <li><a href="menu.html">Menu</a></li>
+                <li><a href="dish-details.html">Dish Details</a></li>
+                <li><a href="reservation.html">Reservation</a></li>
             </ul>
         </nav>
         <div class="header-actions">
-            <div class="cart-icon">
-                <i class="fa-solid fa-cart-shopping"></i>
-                <span id="cart-count">0</span>
-            </div>
+            <form class="search-box" id="header-search-form" role="search">
+                <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                <input type="search" name="q" placeholder="Search dish..." aria-label="Search the menu">
+            </form>
+            <button type="button" class="cart-btn" data-open-cart aria-label="Open cart">
+                <i class="fa-solid fa-cart-shopping" aria-hidden="true"></i>
+                <span data-cart-count>0</span>
+            </button>
             <a href="reservation.html" class="btn-book">Book Table</a>
         </div>
     </header>
 
-    <main class="about-page">
+    <main class="about-page" id="main">
         <div class="section-title">
-            <h2>About Our Restaurant</h2>
+            <h1>About Our Restaurant</h1>
             <p>Discover our journey, passion, and culinary values</p>
         </div>
 
         <section class="about-story">
             <div class="story-img-wrapper">
-                <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&q=80&w=1000" alt="Restaurant Interior">
+                <img src="assets/img/about.webp" alt="Inside the LuxResto dining room" width="1100" height="733" loading="lazy" decoding="async">
             </div>
             <div class="story-text">
-                <h2>Our Story & Passion</h2>
+                <h2>Our Story &amp; Passion</h2>
                 <p>Founded over a decade ago, LuxResto was born from a passion to redefine luxury culinary experiences. We bring together tradition, innovation, and fresh farm ingredients to serve unforgettable meals.</p>
                 <div class="vision-mission">
                     <div class="vm-card">
-                        <h3><i class="fa-solid fa-bullseye"></i> Our Mission</h3>
+                        <h3><i class="fa-solid fa-bullseye" aria-hidden="true"></i> Our Mission</h3>
                         <p>To serve fresh, world-class meals that bring joy to every table.</p>
                     </div>
                     <div class="vm-card">
-                        <h3><i class="fa-solid fa-eye"></i> Our Vision</h3>
+                        <h3><i class="fa-solid fa-eye" aria-hidden="true"></i> Our Vision</h3>
                         <p>To set the benchmark for luxury dining globally.</p>
                     </div>
                 </div>
@@ -76,12 +97,40 @@
     </main>
 
     <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-col">
+                <a class="logo" href="index.html">Lux<span>Resto</span></a>
+                <p>Redefining luxury dining with passion, taste, and hospitality.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul class="links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="menu.html">Menu</a></li>
+                    <li><a href="reservation.html">Reservation</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Contact Us</h4>
+                <p class="contact-info"><i class="fa-solid fa-phone" aria-hidden="true"></i><a href="tel:+201044222881">01044222881</a></p>
+                <p class="contact-info"><i class="fa-solid fa-envelope" aria-hidden="true"></i><a href="mailto:info@luxresto.com">info@luxresto.com</a></p>
+                <p class="contact-info"><i class="fa-solid fa-location-dot" aria-hidden="true"></i><span>Al-Zahraa Area, Sohag, Egypt</span></p>
+            </div>
+            <div class="footer-col">
+                <h4>Follow Us</h4>
+                <div class="social-icons">
+                    <a class="icon" href="#" aria-label="LuxResto on Facebook"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></a>
+                    <a class="icon" href="#" aria-label="LuxResto on Instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a>
+                    <a class="icon" href="#" aria-label="LuxResto on LinkedIn"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a>
+                </div>
+            </div>
+        </div>
         <div class="footer-bottom">
-            <p>&copy; 2026 LuxResto. All rights reserved.</p>
+            <p>&copy; <span id="year">2026</span> LuxResto. All rights reserved.</p>
         </div>
     </footer>
 
-    
     <script src="data.js"></script>
     <script src="main.js"></script>
 </body>

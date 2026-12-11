@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="LuxResto">
+  <rect width="64" height="64" rx="14" fill="#0F172A"/>
+  <rect x="0.75" y="0.75" width="62.5" height="62.5" rx="13.25" fill="none" stroke="#F59E0B" stroke-opacity="0.35" stroke-width="1.5"/>
+  <path d="M22 15h8v26h16v8H22z" fill="#F59E0B"/>
+  <circle cx="46" cy="19" r="4" fill="#F59E0B" fill-opacity="0.75"/>
+</svg>
